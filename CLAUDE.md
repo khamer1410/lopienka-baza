@@ -30,7 +30,7 @@ Strony są samodzielnymi plikami HTML ze stylami w atrybutach `style` i w `<styl
   - Cerkiew → Grupy
   - Łopiennik → O nas
   Mapa jest poglądowa, nie w skali. Na hoverze kółko wypełnia się kolorem działu, szlaki się pogrubiają, reszta przygasa. Ruch ciągły: ludziki na szlakach, dym z ogniska. Na telefonie pod mapą jest lista działów. Inspiracja ruchem: tablica agentów na sentry.io/welcome (chodzi o ruch i interakcję, nie o styl).
-- **Kierunek wizualny:** faworytem jest D. Fotoreportaż (duże zdjęcia od krawędzi, wąskie wersaliki Archivo, pasy jasne i ciemne). A, B i C zostają do porównania.
+- **Kierunek wizualny wybiera klub.** Cztery kierunki (A. Mapa, B. Noc, C. Zeszyt, D. Fotoreportaż) pokazujemy na równi: bez oznaczenia faworyta, bez domyślnego wyróżnienia któregoś z nich i bez opisów, które jeden stawiają nad innymi. Domyślnie w przełączniku jest zaznaczony pierwszy (A).
 - **Język wizualny** pochodzi z koszulek bazy: kolory leśna `#24392D`, węgiel `#2B2B2A`, natural `#ECE5D6`, krem `#EFE6D2`, morela `#E8A87C`, teal `#5E9C98`, czerwień tabliczki `#C8322B`; kroje Archivo, Literata, IBM Plex Mono, Caveat; rysunki piórkiem (cerkiew, wiata, kubek, namiot).
 - **Nie używać** jaskrawej palety „Kontra” z koszulek (to był eksperyment).
 - **Logo PTTK** tylko z oficjalnego pliku (`img/pttk.png`), nigdy rysowane od nowa. Na stronie musi być informacja, że klub jest częścią PTTK. Rozmiar i dopisek do potwierdzenia według zasad ZG PTTK (uchwała nr 209/XIX/2021).
@@ -45,7 +45,7 @@ Strony są samodzielnymi plikami HTML ze stylami w atrybutach `style` i w `<styl
 
 ## Następne kroki
 
-1. Przenieść podstrony prototypu na wybrany kierunek (D).
+1. Gdy klub wybierze kierunek wizualny, przenieść na niego podstrony prototypu.
 2. Uzupełnić treści w nawiasach kwadratowych po rozmowie z klubem (lista pytań na `index.html`).
 3. Podmienić zdjęcia na oryginały w dobrej rozdzielczości, dodać zdjęcia wnętrza namiotu, parkingu i archiwalne.
 4. Na wersję docelową: hostować czcionki u siebie, dodać og:image, opisy stron i dane strukturalne miejsca, usunąć `noindex` i blokadę w `robots.txt`.

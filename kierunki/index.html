@@ -26,7 +26,6 @@
   .card .sw { display: inline-flex; gap: 3px; }
   .card .sw span { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
   .card p { font-size: 14px; line-height: 1.5; color: #4a544f; }
-  .tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: #e6efe8; color: #2f5d3a; }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .seg { display: inline-flex; background: #e4e8e5; border-radius: 10px; padding: 4px; }
   .seg button { appearance: none; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 7px; cursor: pointer; color: #39433e; }
@@ -46,7 +45,7 @@
   <p class="lead">Ta sama treść strony głównej w czterech wersjach wyglądu. Wszystkie korzystają z rysunków i kolorów z koszulek bazy, a w nagłówku mają interaktywną mapę doliny, która jest jednocześnie menu strony. Wybierz kierunek i przełącz widok na telefon, żeby zobaczyć, jak się czyta na małym ekranie.</p>
 
   <div class="cards" role="group" aria-label="Kierunki">
-    <button class="card" data-src="a-mapa.html" aria-pressed="false">
+    <button class="card" data-src="a-mapa.html" aria-pressed="true">
       <span class="name"><span class="sw"><span style="background:#ECE5D6"></span><span style="background:#24392D"></span><span style="background:#C8322B"></span></span>A. Mapa</span>
       <p>Jak mapa turystyczna: poziomice, legenda, znaki szlaku, szeroka typografia wersalikami.</p>
     </button>
@@ -58,10 +57,9 @@
       <span class="name"><span class="sw"><span style="background:#F4F1EA"></span><span style="background:#24392D"></span><span style="background:#3E7F7B"></span></span>C. Zeszyt</span>
       <p>Notatnik z bazy: papier, szeryfowy krój, inicjały i odręczne dopiski na marginesie.</p>
     </button>
-    <button class="card" data-src="d-fotoreportaz.html" aria-pressed="true">
-      <span class="tag">Faworyt</span>
+    <button class="card" data-src="d-fotoreportaz.html" aria-pressed="false">
       <span class="name"><span class="sw"><span style="background:#2B2B2A"></span><span style="background:#ECE5D6"></span><span style="background:#E8A87C"></span></span>D. Fotoreportaż</span>
-      <p>W kontrze do pozostałych: duże zdjęcia od krawędzi, wąskie wersaliki, pasy jasne i ciemne na przemian.</p>
+      <p>Jak reportaż z wyjazdu: duże zdjęcia od krawędzi, wąskie wersaliki, pasy jasne i ciemne na przemian.</p>
     </button>
   </div>
 
@@ -70,11 +68,11 @@
       <button data-view="desktop" aria-pressed="true">Komputer</button>
       <button data-view="phone" aria-pressed="false">Telefon</button>
     </div>
-    <a class="open" id="open" href="d-fotoreportaz.html" target="_blank" rel="noopener">Otwórz na pełnym ekranie ↗</a>
+    <a class="open" id="open" href="a-mapa.html" target="_blank" rel="noopener">Otwórz na pełnym ekranie ↗</a>
   </div>
 
   <div class="stage" id="stage">
-    <iframe id="frame" src="d-fotoreportaz.html" title="Podgląd kierunku"></iframe>
+    <iframe id="frame" src="a-mapa.html" title="Podgląd kierunku"></iframe>
   </div>
 
   <p class="note">Na mapie najedź kursorem na punkt: każdy prowadzi do innego działu strony (Baza, Dojazd, Przed wyjazdem, Okolica, Grupy, O nas). Na telefonie zamiast podpisów na mapie jest lista działów pod spodem. Podstrony w prototypie mają na razie wspólny, jasny wygląd; po wyborze kierunku przejdą na niego.</p>
