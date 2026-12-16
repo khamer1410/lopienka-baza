@@ -56,7 +56,9 @@
 
     setTimeout(function () {
       sessionStorage.setItem(KEY, JSON.stringify({ c: c }));
-      location.href = node.href;
+      // W podglądzie kierunków strona jest w ramce: link z target="_top" otwiera podstronę na całym oknie.
+      var win = node.target === '_top' ? window.top : window;
+      win.location.href = node.href;
     }, DUR);
   }
 
