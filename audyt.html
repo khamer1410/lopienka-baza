@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Audyt i architektura informacji · przebudowa łopienka.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Caveat:wght@500..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#1d2420;font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+.crumb{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5c665f;margin:0 0 16px}
+.crumb a{color:#2f5d3a}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}h2{font-size:26px;line-height:1.25;margin:48px 0 14px}h3{font-size:19px;margin:28px 0 10px}
+p,li{font-size:16px;line-height:1.65;color:#2e3833}ol,ul{padding-left:22px}li{margin:6px 0}a{color:#2f5d3a}
+.table{overflow-x:auto;margin:16px 0;background:#fff;border-radius:12px;border:1px solid #dfe3e0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid #e7eae8}
+th{background:#eef1ee;font-weight:600}tr:last-child td{border-bottom:0}
+@media print{body{background:#fff}.crumb{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="index.html">Start</a> / Pełny audyt</p>
+<h1>Łopienka.com: audyt i architektura informacji</h1>
+<p>Stan na 16 grudnia 2026</p>
+<h2>Kontekst</h2>
+<p>Łopienka.com to strona Studenckiej Bazy Namiotowej PTTK w dolinie nieistniejącej wsi Łopienka (gm. Cisna, Bieszczady). Bazę prowadzi Klub PTTK „SBN Łopienka” przy Oddziale Międzyuczelnianym PTTK w Warszawie. Działa sezonowo (w 2026: 28 czerwca – 29 sierpnia), nie ma prądu ani zasięgu, nie przyjmuje rezerwacji indywidualnych, a płatność jest tylko gotówką na miejscu.</p>
+<p>Dla strony oznacza to jedno: <strong>cała obsługa gościa odbywa się przed wyjazdem</strong>. Na miejscu nie da się niczego doczytać, zadzwonić ani zapłacić kartą. Strona to w praktyce jedyny „recepcjonista” bazy.</p>
+<p>Punkt wyjścia: WordPress 6.3 (gałąź z 2023 r.) z Elementorem, zbudowany na szablonie demo. 21 pozycji w menu, z czego 8 to puste strony z samym tytułem.</p>
+<h2>Pilne: lopienka.com prowadzi do kasyna, a Wikipedia do domeny, której nie ma</h2>
+<p>Stara domena lopienka.com nadal prowadzi do rankingu kasyn online. Strona kasyna pod lopienka.pl jest wyłączona: domena nie ma już wpisu w DNS, więc prawdopodobnie wygasła. Na liście „Studenckie bazy namiotowe” na Wikipedii ktoś zmienił link z lopienka.pl na łopienka.pl, ale ta domena też nie istnieje, więc link prowadzi donikąd.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Gdzie</th>
+<th>Link prowadzi do</th>
+<th>Co tam jest</th>
+<th>Co zrobić</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lopienka.com</td>
+<td>—</td>
+<td>Ranking kasyn online. W kodzie strony zostawiono stary adres /polozenie/, czyli ktoś celowo korzysta ze starych linków bazy</td>
+<td>Zgłosić (punkty 6–7 niżej)</td>
+</tr>
+<tr>
+<td>lopienka.pl</td>
+<td>—</td>
+<td>Nic: strona kasyna wyłączona, domena bez wpisu w DNS</td>
+<td>Sprawdzić, czy jest wolna, i rozważyć zakup (punkt 8)</td>
+</tr>
+<tr>
+<td>Wikipedia: <a href="https://pl.wikipedia.org/wiki/Studenckie_bazy_namiotowe">Studenckie bazy namiotowe</a></td>
+<td>http://łopienka.pl/ (wcześniej lopienka.pl)</td>
+<td>Nic, domena nie istnieje</td>
+<td>Zmienić link na https://łopienka.com/</td>
+</tr>
+<tr>
+<td>Wikipedia: <a href="https://pl.wikipedia.org/wiki/Studencka_Baza_Namiotowa_%E2%80%9E%C5%81opienka%E2%80%9D">Studencka Baza Namiotowa „Łopienka”</a></td>
+<td>https://łopienka.com/</td>
+<td>Aktualna strona bazy</td>
+<td>Nic, link jest dobry</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>lopienka.com wysoko w wynikach</td>
+<td>Kasyno</td>
+<td>Punkty 3–5 i 7 niżej</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Plan naprawy</h3>
+<ol>
+<li><strong>Poprawić Wikipedię.</strong> W artykule „Studenckie bazy namiotowe” link zmieniono już z lopienka.pl na łopienka.pl, ale ta domena nie istnieje. Trzeba go podmienić na https://łopienka.com/, tak jak w artykule o samej bazie. Edycję może zrobić każdy, zajmuje to 2 minuty.</li>
+<li><strong>Spisać i poprawić wszystkie inne linki do starych domen.</strong> Najpierw to, nad czym klub i PTTK mają kontrolę: pole „strona www” na Facebooku, Instagramie i TikToku, wizytówka Google, informator studenckich baz namiotowych PTTK, Unia Baz. Potem obce strony: mapa-turystyczna.pl, komoot, blogi i przewodniki.</li>
+<li><strong>Google Search Console dla łopienka.com.</strong> Zweryfikować domenę (przez DNS, w zapisie xn--opienka-mjb.com), zgłosić sitemapę i sprawdzić, na jakie zapytania strona się pokazuje.</li>
+<li><strong>Profil firmy w Google dla bazy</strong> z adresem łopienka.com. Na zapytania z nazwą miejsca to on często pokazuje się nad zwykłymi wynikami.</li>
+<li><strong>Wzmocnić nową domenę na stronie.</strong> Tytuły i opisy stron z frazami, których ludzie szukają: „baza namiotowa Łopienka”, „SBN Łopienka”, także „lopienka” bez polskiej litery. Do tego dane strukturalne miejsca i og:image.</li>
+<li><strong>Zgłosić lopienka.com do rejestru nielegalnych domen hazardowych Ministerstwa Finansów</strong> (<a href="https://www.gov.pl/web/finanse/legalne-gry-hazardowe-przez-internet">hazard.mf.gov.pl</a>). Po wpisie operatorzy w Polsce muszą blokować domenę.</li>
+<li><strong>Zgłosić lopienka.com do Google jako spam.</strong> Przejmowanie wygasłych domen dla ich dawnej reputacji jest wprost opisane w zasadach Google dotyczących spamu.</li>
+<li><strong>Zabezpieczyć wolne domeny.</strong> lopienka.pl i łopienka.pl nie mają wpisu w DNS. Warto sprawdzić u rejestratora, czy są wolne, i kupić obie z przekierowaniem na łopienka.com, zanim zrobi to kolejne kasyno.</li>
+<li><strong>Uprzedzić stałych gości.</strong> Post na Facebooku i Instagramie oraz zdanie w stopce nowej strony: „Nasz adres to łopienka.com. Strony lopienka.pl i lopienka.com nie należą do nas”.</li>
+</ol>
+<h2>Obecna mapa strony</h2>
+<p>Menu ma 7 sekcji i 3 poziomy zagłębienia, ale treść ma tylko 10 z 21 stron. Najbardziej potrzebne informacje (dojazd, historia, opis bazy) to puste strony. Najlepiej opisane są szlaki, cennik i warunki.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Pozycja w menu</th>
+<th>Adres</th>
+<th>Stan</th>
+<th>Co zawiera</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strona główna</td>
+<td>/</td>
+<td>treść</td>
+<td>Hasło „Czuję miętę!”, daty sezonu 2026, akapit o bazie, 5 zdjęć</td>
+</tr>
+<tr>
+<td>O Łopience</td>
+<td>/o-lopience-2/</td>
+<td>pusta</td>
+<td>Tylko tytuł i okruszki</td>
+</tr>
+<tr>
+<td>Baza namiotowa</td>
+<td>/baza-namiotowa/</td>
+<td>pusta</td>
+<td>Tylko tytuł</td>
+</tr>
+<tr>
+<td>› Historia</td>
+<td>/historia/</td>
+<td>pusta</td>
+<td>Tylko tytuł, mimo że baza działa ponad 40 lat</td>
+</tr>
+<tr>
+<td>› Położenie</td>
+<td>/polozenie/</td>
+<td>szczątkowa</td>
+<td>2 zdania: dolina, ok. 600 m n.p.m., okoliczne szczyty</td>
+</tr>
+<tr>
+<td>› Warunki</td>
+<td>/warunki/</td>
+<td>treść</td>
+<td>30 miejsc w namiotach bazowych, 50 na polu, latryna, wiata z kuchnią, ognisko</td>
+</tr>
+<tr>
+<td>› Rezerwacje grupowe</td>
+<td>/rezerwacje-grupowe/</td>
+<td>treść</td>
+<td>Zgłoszenie mailem, faktury, tylko gotówka</td>
+</tr>
+<tr>
+<td>Atrakcje</td>
+<td>/atrakcje/</td>
+<td>pusta</td>
+<td>Tylko tytuł</td>
+</tr>
+<tr>
+<td>› Szlaki piesze</td>
+<td>/szlaki-piesze/</td>
+<td>pusta</td>
+<td>Tylko tytuł</td>
+</tr>
+<tr>
+<td>› › Sine Wiry i Falowa</td>
+<td>/sine-wiry-i-falowa-2/</td>
+<td>treść</td>
+<td>Pętla 25 km, cerkiew, retorty, rezerwat; 5 zdjęć</td>
+</tr>
+<tr>
+<td>› › Łopiennik</td>
+<td>/lopiennik/</td>
+<td>treść</td>
+<td>1069 m, grzyby, jagody, wariant przez Durną; 5 zdjęć</td>
+</tr>
+<tr>
+<td>› › Korbania</td>
+<td>/korbania/</td>
+<td>treść</td>
+<td>894 m, wieża widokowa, wschód słońca, sklep w Terce; 5 zdjęć</td>
+</tr>
+<tr>
+<td>› Jazda konna</td>
+<td>/jazda-konna/</td>
+<td>szczątkowa</td>
+<td>1 zdanie: „popytać w Dołżycy”</td>
+</tr>
+<tr>
+<td>Jak do nas trafić?</td>
+<td>/jak-do-nas-trafic/</td>
+<td>pusta</td>
+<td>Tylko tytuł</td>
+</tr>
+<tr>
+<td>› Komunikacją</td>
+<td>/komunikacja/</td>
+<td>pusta</td>
+<td>Tylko tytuł</td>
+</tr>
+<tr>
+<td>› Samochodem</td>
+<td>/samochodem/</td>
+<td>szczątkowa</td>
+<td>Parking przy cerkwi, dalej tylko pieszo lub rowerem</td>
+</tr>
+<tr>
+<td>› Pieszo</td>
+<td>/pieszo/</td>
+<td>pusta</td>
+<td>Tylko tytuł</td>
+</tr>
+<tr>
+<td>Cennik</td>
+<td>/cennik/</td>
+<td>treść</td>
+<td>20 zł namiot bazowy, 15 zł własny; zniżki; tylko gotówka</td>
+</tr>
+<tr>
+<td>› Rezerwacje grupowe</td>
+<td>/rezerwacje-grupowe/</td>
+<td>duplikat</td>
+<td>Ta sama strona co w sekcji „Baza namiotowa”</td>
+</tr>
+<tr>
+<td>Kontakt</td>
+<td>/kontakt-2/</td>
+<td>treść</td>
+<td>Formularz, mail, social media, dane PTTK</td>
+</tr>
+<tr>
+<td>Klub Łopienka</td>
+<td>/elementor-988/</td>
+<td>treść</td>
+<td>Pełny regulamin klubu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Poza menu, ale nadal publicznie dostępne: stare wersje kilku stron, strony z szablonu /membership/, /trainers/, /news/, 6 wpisów lorem ipsum z 2016 r. Część plików graficznych waży 20–35 MB.</p>
+<h2>Audyt</h2>
+<p>Główny problem to nie wygląd strony, tylko braki w treści: na większość pytań, z którymi ktoś przychodzi przed wyjazdem, strona nie odpowiada.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Obszar</th>
+<th>Problem</th>
+<th>Skutek</th>
+<th>Priorytet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Treść</td>
+<td>Dojazd prawie nieopisany, brak mapy i czasu dojścia od parkingu</td>
+<td>Ludzie pytają mailem albo błądzą</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>Treść</td>
+<td>8 pustych stron w menu</td>
+<td>Strona wygląda na porzuconą</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>Treść</td>
+<td>Brak praktycznych informacji: co zabrać, woda, zasięg, zapowiadanie się, zasady</td>
+<td>Gość przyjeżdża nieprzygotowany</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>Treść</td>
+<td>Nie jest powiedziane wprost, czy osoby indywidualne muszą się zapowiadać</td>
+<td>Ludzie szukają rezerwacji, której nie ma</td>
+<td>wysoki</td>
+</tr>
+<tr>
+<td>Treść</td>
+<td>Strony o bazie nie mają zdjęć</td>
+<td>Nie widać, jak wygląda nocleg, wiata, namiot</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>Struktura</td>
+<td>Cennik i rezerwacje grupowe w dwóch sekcjach</td>
+<td>Menu wygląda na przypadkowe</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>Struktura</td>
+<td>Trzy poziomy menu</td>
+<td>Na telefonie menu w menu</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>Struktura</td>
+<td>„O Łopience”, „Baza namiotowa”, „Historia” bez podziału</td>
+<td>Trzy puste szuflady na tę samą opowieść</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>Struktura</td>
+<td>Pełny regulamin klubu w menu głównym</td>
+<td>Tekst dla kilkunastu osób w nawigacji dla turystów</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>SEO / social</td>
+<td>Brak og:image i opisów stron</td>
+<td>Link na Facebooku bez zdjęcia</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>SEO</td>
+<td>Lorem ipsum i strony szablonu w sitemapie</td>
+<td>Google może je pokazywać</td>
+<td>średni</td>
+</tr>
+<tr>
+<td>SEO</td>
+<td>Adresy typu /elementor-988/, zdjęcia bez alt, ciężkie pliki</td>
+<td>Słabsza widoczność, wolne strony</td>
+<td>niski</td>
+</tr>
+<tr>
+<td>Technika</td>
+<td>WordPress 6.3 bez aktualizacji od 2023 r.</td>
+<td>Rośnie ryzyko włamania</td>
+<td>średni</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Dobre praktyki</h2>
+<ol>
+<li><strong>Kolejność treści = kolejność decyzji gościa.</strong> Czy mi się spodoba → czy jest otwarte i ile kosztuje → jak dotrzeć → co zabrać i jakie są zasady → kontakt. Historia i klub dla chętnych.</li>
+<li><strong>Najważniejsze fakty na pierwszym ekranie.</strong> Termin sezonu, cena, „bez rezerwacji, gotówka”, „ostatni kilometr pieszo”.</li>
+<li><strong>Pod telefon i pod brak zasięgu.</strong> Jedna strona „Przed wyjazdem” do zapisania offline albo wydruku.</li>
+<li><strong>Dojazd jako trasa, nie opis.</strong> Czas marszu, co się mija po drodze, współrzędne, przystanek, plik GPX (<a href="https://www.skpb.lodz.pl/?p=109">przykład: baza Muszyna-Złockie</a>).</li>
+<li><strong>Uczciwe oczekiwania jako zaleta.</strong> Brak prądu i zasięgu to odpoczynek, ale obok praktyka: ładowanie telefonu, woda, sklep.</li>
+<li><strong>Zdjęcia samego miejsca.</strong> Namiot bazowy w środku, wiata, pole, latryna, widok z bazy.</li>
+<li><strong>Płaska nawigacja.</strong> 4–6 pozycji, najwyżej 2 poziomy.</li>
+<li><strong>Szlaki jako karty z danymi.</strong> Dystans, czas, przewyższenie, kolor znaków, mapa, zdjęcie.</li>
+<li><strong>Widoczny status sezonu.</strong> „Baza otwarta do 29 sierpnia” albo „Wracamy w czerwcu 2027”.</li>
+<li><strong>Bieżące sprawy w social mediach, stałe na stronie.</strong> Bez aktualności, których nikt nie będzie pisał.</li>
+<li><strong>Mało treści do utrzymania.</strong> Lepiej 6 aktualnych stron niż 21, z których połowa jest pusta.</li>
+</ol>
+<h2>Hipoteza nowej struktury</h2>
+<p>Sześć działów ułożonych w kolejności decyzji gościa: <strong>Baza</strong> (jak się mieszka, ceny), <strong>Dojazd</strong>, <strong>Przed wyjazdem</strong> (co spakować, zasady, pytania), <strong>Okolica</strong> (szlaki, cerkiew), <strong>Grupy i obozy</strong>, <strong>O nas</strong> (historia doliny, klub, obsada). Kontakt w stopce każdej strony. Ostateczny kształt zależy od odpowiedzi na pytania ze strony startowej.</p>
+<p style="margin-top:48px"><a href="index.html">← Wróć do startu</a></p>
+</div>
+</body>
+</html>

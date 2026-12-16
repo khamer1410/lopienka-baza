@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Kierunki wizualne · przebudowa łopienka.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f5f2; color: #1d2420; font-family: Inter, system-ui, sans-serif; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 40px 24px 64px; display: flex; flex-direction: column; gap: 28px; }
+  .crumb { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5c665f; }
+  .crumb a { color: #2f5d3a; }
+  .lead { font-size: 17px; line-height: 1.6; color: #39433e; max-width: 780px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card { appearance: none; font: inherit; text-align: left; cursor: pointer; background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; color: inherit; transition: border-color .2s, box-shadow .2s; }
+  .card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+  .card[aria-pressed="true"] { border-color: #2f5d3a; }
+  .card .name { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; }
+  .card .sw { display: inline-flex; gap: 3px; }
+  .card .sw span { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
+  .card p { font-size: 14px; line-height: 1.5; color: #4a544f; }
+  .tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: #e6efe8; color: #2f5d3a; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .seg { display: inline-flex; background: #e4e8e5; border-radius: 10px; padding: 4px; }
+  .seg button { appearance: none; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 7px; cursor: pointer; color: #39433e; }
+  .seg button[aria-pressed="true"] { background: #fff; color: #1d2420; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .open { font-size: 14px; font-weight: 600; color: #2f5d3a; }
+  .stage { background: #dfe3e0; border-radius: 16px; padding: 20px; display: flex; justify-content: center; }
+  .stage iframe { display: block; border: 0; background: #fff; width: 100%; height: 80vh; min-height: 560px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.12); transition: width .35s ease; }
+  .stage.phone iframe { width: 390px; height: 780px; min-height: 0; border-radius: 28px; border: 10px solid #1d2420; }
+  .note { font-size: 14px; line-height: 1.55; color: #5c665f; max-width: 780px; }
+  .back { font-size: 15px; font-weight: 600; color: #2f5d3a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumb"><a href="../index.html">Start</a> / Kierunki wizualne</p>
+  <h1 style="font-size: 36px; line-height: 1.15">Cztery kierunki strony głównej</h1>
+  <p class="lead">Ta sama treść strony głównej w czterech wersjach wyglądu. Wszystkie korzystają z rysunków i kolorów z koszulek bazy, a w nagłówku mają interaktywną mapę doliny, która jest jednocześnie menu strony. Wybierz kierunek i przełącz widok na telefon, żeby zobaczyć, jak się czyta na małym ekranie.</p>
+
+  <div class="cards" role="group" aria-label="Kierunki">
+    <button class="card" data-src="a-mapa.html" aria-pressed="false">
+      <span class="name"><span class="sw"><span style="background:#ECE5D6"></span><span style="background:#24392D"></span><span style="background:#C8322B"></span></span>A. Mapa</span>
+      <p>Jak mapa turystyczna: poziomice, legenda, znaki szlaku, szeroka typografia wersalikami.</p>
+    </button>
+    <button class="card" data-src="b-noc.html" aria-pressed="false">
+      <span class="name"><span class="sw"><span style="background:#1F2A3A"></span><span style="background:#EFE6D2"></span><span style="background:#E8A87C"></span></span>B. Noc</span>
+      <p>Wieczór przy ognisku: granat, gwiazdy, ciepłe akcenty, tekst wyśrodkowany jak w opowieści.</p>
+    </button>
+    <button class="card" data-src="c-zeszyt.html" aria-pressed="false">
+      <span class="name"><span class="sw"><span style="background:#F4F1EA"></span><span style="background:#24392D"></span><span style="background:#3E7F7B"></span></span>C. Zeszyt</span>
+      <p>Notatnik z bazy: papier, szeryfowy krój, inicjały i odręczne dopiski na marginesie.</p>
+    </button>
+    <button class="card" data-src="d-fotoreportaz.html" aria-pressed="true">
+      <span class="tag">Faworyt</span>
+      <span class="name"><span class="sw"><span style="background:#2B2B2A"></span><span style="background:#ECE5D6"></span><span style="background:#E8A87C"></span></span>D. Fotoreportaż</span>
+      <p>W kontrze do pozostałych: duże zdjęcia od krawędzi, wąskie wersaliki, pasy jasne i ciemne na przemian.</p>
+    </button>
+  </div>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Widok">
+      <button data-view="desktop" aria-pressed="true">Komputer</button>
+      <button data-view="phone" aria-pressed="false">Telefon</button>
+    </div>
+    <a class="open" id="open" href="d-fotoreportaz.html" target="_blank" rel="noopener">Otwórz na pełnym ekranie ↗</a>
+  </div>
+
+  <div class="stage" id="stage">
+    <iframe id="frame" src="d-fotoreportaz.html" title="Podgląd kierunku"></iframe>
+  </div>
+
+  <p class="note">Na mapie najedź kursorem na punkt: każdy prowadzi do innego działu strony (Baza, Dojazd, Przed wyjazdem, Okolica, Grupy, O nas). Na telefonie zamiast podpisów na mapie jest lista działów pod spodem. Podstrony w prototypie mają na razie wspólny, jasny wygląd; po wyborze kierunku przejdą na niego.</p>
+  <p><a class="back" href="../index.html">← Wróć do startu</a></p>
+</div>
+<script>
+  var frame = document.getElementById('frame'), open = document.getElementById('open'), stage = document.getElementById('stage');
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('.card').forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      frame.src = c.dataset.src; open.href = c.dataset.src;
+    });
+  });
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      stage.classList.toggle('phone', b.dataset.view === 'phone');
+    });
+  });
+</script>
+</body>
+</html>

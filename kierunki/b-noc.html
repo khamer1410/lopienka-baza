@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Kierunek B: Noc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Caveat:wght@500..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1F2A3A}
+h1,h2,h3,p{margin:0}
+a{color:#E8A87C}a:hover{color:#EFE6D2}@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-5px}}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes ripple{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.9);opacity:0}}
+@keyframes flick{0%,100%{transform:translate(500px,382px) scale(1)}50%{transform:translate(500px,382px) scale(1.12,.9)}}
+.node{position:absolute;transform:translate(-50%,-50%);text-decoration:none;animation:bob 5s ease-in-out infinite;transition:opacity .5s ease;z-index:2}
+.node .disc{width:56px;height:56px;border-radius:50%;background:#1F2A3A;border:2px solid #EFE6D2;display:flex;align-items:center;justify-content:center;transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1),background-color .45s ease,border-color .45s ease}
+.node .disc svg g,.node .disc span{transition:stroke .45s ease,color .45s ease}
+.node .lbl{transition:transform .6s cubic-bezier(.22,1,.36,1);transform-origin:left center}
+.node.hot{z-index:3}
+.node.hot .disc{transform:scale(1.18);background-color:var(--c);border-color:var(--c);box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 22%,transparent),0 10px 24px rgba(0,0,0,.18)}
+.node.hot .disc svg g{stroke:var(--ic) !important}
+.node.hot .disc span{color:var(--ic) !important}
+.node.dim{opacity:.35}
+.node .ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #E8A87C;animation:ripple 2.6s ease-out infinite;pointer-events:none}
+.node:focus-visible .disc{outline:3px solid #E8A87C;outline-offset:3px}
+.trail{stroke-dasharray:7 9;animation:flow 3.2s linear infinite;opacity:.6;transition:opacity .5s ease,stroke-width .5s cubic-bezier(.22,1,.36,1)}
+.trail.hot{opacity:1;stroke-width:4.5}
+.trail.dim{opacity:.12}
+.fire{animation:flick .9s ease-in-out infinite;transform-origin:0 14px}
+@keyframes smoke{0%{transform:translate(0,0) scale(.5);opacity:.45}100%{transform:translate(9px,-46px) scale(1.9);opacity:0}}
+.smoke{animation:smoke 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.smoke.s2{animation-delay:-1s}.smoke.s3{animation-delay:-2s}
+.walker{transition:opacity .5s ease}
+.walker.dim{opacity:.1}
+.walker circle{transition:r .5s cubic-bezier(.22,1,.36,1)}
+.walker.hot circle{r:8}
+.map-list{display:none}
+.node .lbl{background:rgba(31,42,58,.88);padding:2px 5px;border-radius:3px}
+@media (max-width:760px){.map-card{display:none !important}.node .lbl{display:none !important}.map-list{display:flex}.node .disc{width:38px;height:38px}.node .disc svg{width:22px;height:22px}.node .lbl{font-size:16px !important}.node .alt{display:none !important}}
+@media (prefers-reduced-motion:reduce){.node,.trail,.fire,.ring,.smoke{animation:none !important}.walker{display:none}}
+</style>
+<style>@media print{.proto-back{display:none !important}}</style>
+</head>
+<body>
+<div style="background: #1F2A3A; color: #EFE6D2">
+<header>
+<div style="max-width: 1160px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px">
+<a href="#" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #EFE6D2"><svg viewBox="24 100 352 168" aria-hidden="true" style="--ink: #EFE6D2; display: block; width: 64px; height: auto">
+<g style="fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round">
+<path d="M30 190 C45 180 55 176 66 178"></path>
+<path d="M104 170 C130 178 160 122 200 118 C240 116 255 150 290 145 C320 140 345 128 370 150"></path>
+<path d="M30 262 L370 262"></path>
+<path d="M70 262 V200 M100 262 V200 M66 200 H104 M70 200 L85 182 L100 200"></path>
+<circle cx="85" cy="172" r="9"></circle>
+<path d="M85 163 V148 M80 153 H90"></path>
+<path d="M100 225 L132 205 L176 225 M170 225 V262"></path>
+<circle cx="146" cy="200" r="5"></circle>
+<path d="M146 195 V186"></path>
+<path d="M128 262 V244 A6 6 0 0 1 140 244 V262"></path>
+<path d="M205 262 L250 175 L295 262 M250 175 L335 190 L370 262"></path>
+<path d="M271 179 L314 262 M293 183 L333 262 M314 186 L351 262"></path>
+<path d="M318 187 V168 H328 V189"></path>
+<path d="M237 262 V235 H263 V262"></path>
+</g>
+
+
+</svg><span style="font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 600; font-size: 18px; letter-spacing: 0.3em">ŁOPIENKA</span></a>
+<nav aria-label="Menu główne" style="display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: Archivo, sans-serif; font-size: 16px">
+<a href="#" style="color: #EFE6D2; text-decoration: none">Baza</a>
+<a href="#" style="color: #EFE6D2; text-decoration: none">Dojazd</a>
+<a href="#" style="color: #EFE6D2; text-decoration: none">Przed wyjazdem</a>
+<a href="#" style="color: #EFE6D2; text-decoration: none">Okolica</a>
+<a href="#" style="color: #EFE6D2; text-decoration: none">Grupy</a>
+<a href="#" style="color: #EFE6D2; text-decoration: none">O nas</a>
+</nav>
+</div>
+</header>
+<section style="position: relative; overflow: hidden; border-bottom: 1px solid #3A4A60">
+<svg aria-hidden="true" viewBox="0 0 1280 260" preserveAspectRatio="xMidYMin slice" style="position: absolute; top: 0; left: 0; width: 100%; height: 260px"><g fill="#EFE6D2"><circle cx="60" cy="40" r="1.2" opacity="0.7"/><circle cx="180" cy="110" r="0.9" opacity="0.5"/><circle cx="310" cy="30" r="1.6" opacity="0.9"/><circle cx="450" cy="90" r="1" opacity="0.6"/><circle cx="560" cy="20" r="1.2" opacity="0.8"/><circle cx="690" cy="130" r="0.8" opacity="0.5"/><circle cx="800" cy="60" r="1.5" opacity="0.9"/><circle cx="920" cy="120" r="1" opacity="0.6"/><circle cx="1030" cy="30" r="1.3" opacity="0.8"/><circle cx="1150" cy="90" r="1.1" opacity="0.7"/><circle cx="1240" cy="40" r="0.9" opacity="0.5"/><circle cx="130" cy="200" r="0.9" opacity="0.4"/><circle cx="380" cy="180" r="1.1" opacity="0.5"/><circle cx="870" cy="190" r="1.2" opacity="0.6"/><circle cx="1100" cy="210" r="0.9" opacity="0.4"/></g></svg>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center">
+<div style="flex: 3 1 min(100%, 520px); display: flex; flex-direction: column; gap: 24px">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #E8A87C">Studencka baza namiotowa PTTK · Bieszczady</p>
+<h1 style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 72px; line-height: 1.02; letter-spacing: -0.02em">Noc w dolinie Łopienki</h1>
+<p style="font-family: Literata, Georgia, serif; font-size: 22px; line-height: 1.7; color: #EFE6D2; max-width: 600px">W dolinie, w której do 1947 roku stała wieś, każdego lata rozbijamy namioty. Nie ma tu prądu ani zasięgu. Jest wiata z murowanym piecem, ognisko, rząd starych harcerek i las, który zaczyna się zaraz za ostatnim namiotem.</p>
+<p style="font-family: Literata, Georgia, serif; font-size: 19px; line-height: 1.7; color: #B7BFC2; max-width: 600px">Ta strona jest dla tych, którzy lubią najpierw poczytać, a potem pojechać. Opowiadamy w niej o dolinie, o tym, jak się u nas mieszka, i o tym, jak do nas dojść.</p>
+</div>
+<div style="flex: 1 1 100%"><div class="map-wrap" style="position: relative">
+<script type="application/json" class="map-data">{"info": {"": {"label": "Mapa strony", "title": "Dokąd chcesz pójść?", "text": "Każde miejsce w dolinie to jeden dział strony. Najedź na punkt, żeby zobaczyć, co w nim jest, i kliknij, żeby tam pójść.", "href": "", "cta": ""}, "baza": {"label": "Polana z bazą", "title": "Baza", "text": "Jak się u nas mieszka: wiata z piecem, harcerki z pryczami, pole na własne namioty, ognisko. Ile kosztuje noc i czego na bazie nie znajdziesz.", "href": "../prototyp/baza.html", "cta": "Do bazy"}, "park": {"label": "Parking przy cerkwi", "title": "Dojazd", "text": "Jak do nas dojechać: samochodem do cerkwi, autobusem albo szlakiem z gór. I ostatni kilometr, który idzie się pieszo.", "href": "../prototyp/dojazd.html", "cta": "Jak dojechać"}, "korb": {"label": "Korbania, wieża widokowa", "title": "Przed wyjazdem", "text": "Z wieży widać całą drogę przed sobą. Tu jest wszystko, co trzeba wiedzieć, zanim stracisz zasięg: co spakować, zasady, pytania.", "href": "../prototyp/przed-wyjazdem.html", "cta": "Przeczytaj przed wyjazdem"}, "sine": {"label": "Rezerwat Sine Wiry", "title": "Okolica", "text": "Szlaki prosto z bazy: Łopiennik przez puszczę, Korbania o wschodzie słońca, całodniowa pętla przez Sine Wiry i spacer do cerkwi.", "href": "../prototyp/okolica.html", "cta": "Szlaki z bazy"}, "cerk": {"label": "Cerkiew, dawne miejsce odpustów", "title": "Grupy i obozy", "text": "Kiedyś schodzili się tu pielgrzymi, dziś przyjeżdżają obozy. Jak zapowiedzieć grupę, wzór wiadomości i rozliczenie.", "href": "../prototyp/grupy.html", "cta": "Przyjazd z grupą"}, "lop": {"label": "Łopiennik, najwyżej w dolinie", "title": "O nas", "text": "Kto prowadzi bazę: wolontariusze z Klubu PTTK „SBN Łopienka”. Historia doliny, obsada i jak do niej dołączyć.", "href": "../prototyp/o-nas.html", "cta": "Kto prowadzi bazę"}}, "trails": {"nieb": ["baza", "cerk", "park"], "czer": ["baza", "lop"], "korb": ["cerk", "korb"], "sine": ["baza", "sine"]}}</script>
+<div class="map" style="position: relative; width: 100%; aspect-ratio: 1000 / 600; background: #1F2A3A; border: 1.5px solid #EFE6D2; border-radius: 6px; overflow: hidden">
+<svg viewBox="0 0 1000 600" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<g aria-hidden="true" style="fill: none; stroke: #6E7C8E; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .55"><path d="M60 90 L53 106 L67 106 Z M60 106 L60 112 M56 98 L64 98"/><path d="M95 120 L88 136 L102 136 Z M95 136 L95 142 M91 128 L99 128"/><path d="M210 80 L203 96 L217 96 Z M210 96 L210 102 M206 88 L214 88"/><path d="M250 110 L243 126 L257 126 Z M250 126 L250 132 M246 118 L254 118"/><path d="M300 230 L293 246 L307 246 Z M300 246 L300 252 M296 238 L304 238"/><path d="M345 250 L338 266 L352 266 Z M345 266 L345 272 M341 258 L349 258"/><path d="M520 150 L513 166 L527 166 Z M520 166 L520 172 M516 158 L524 158"/><path d="M560 120 L553 136 L567 136 Z M560 136 L560 142 M556 128 L564 128"/><path d="M600 170 L593 186 L607 186 Z M600 186 L600 192 M596 178 L604 178"/><path d="M420 470 L413 486 L427 486 Z M420 486 L420 492 M416 478 L424 478"/><path d="M380 540 L373 556 L387 556 Z M380 556 L380 562 M376 548 L384 548"/><path d="M520 520 L513 536 L527 536 Z M520 536 L520 542 M516 528 L524 528"/><path d="M580 470 L573 486 L587 486 Z M580 486 L580 492 M576 478 L584 478"/><path d="M640 520 L633 536 L647 536 Z M640 536 L640 542 M636 528 L644 528"/><path d="M700 450 L693 466 L707 466 Z M700 466 L700 472 M696 458 L704 458"/><path d="M760 520 L753 536 L767 536 Z M760 536 L760 542 M756 528 L764 528"/><path d="M870 420 L863 436 L877 436 Z M870 436 L870 442 M866 428 L874 428"/><path d="M920 470 L913 486 L927 486 Z M920 486 L920 492 M916 478 L924 478"/><path d="M950 300 L943 316 L957 316 Z M950 316 L950 322 M946 308 L954 308"/><path d="M900 250 L893 266 L907 266 Z M900 266 L900 272 M896 258 L904 258"/><path d="M560 250 L553 266 L567 266 Z M560 266 L560 272 M556 258 L564 258"/><path d="M130 560 L123 576 L137 576 Z M130 576 L130 582 M126 568 L134 568"/><path d="M80 380 L73 396 L87 396 Z M80 396 L80 402 M76 388 L84 388"/><path d="M160 330 L153 346 L167 346 Z M160 346 L160 352 M156 338 L164 338"/><path d="M700 60 L693 76 L707 76 Z M700 76 L700 82 M696 68 L704 68"/><path d="M620 70 L613 86 L627 86 Z M620 86 L620 92 M616 78 L624 78"/></g>
+<g aria-hidden="true" style="fill: none; stroke: #3A4A60; stroke-width: 1.3"><ellipse cx="245" cy="486" rx="72.0" ry="28.0" transform="rotate(-8 245 486)"/><ellipse cx="245" cy="486" rx="106.0" ry="48.0" transform="rotate(-8 245 486)"/><ellipse cx="245" cy="486" rx="140.0" ry="68.0" transform="rotate(-8 245 486)"/></g><g aria-hidden="true" style="fill: none; stroke: #EFE6D2; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M125 512.0 C 173.0 484.0, 209.0 448.0, 245 432.0 C 275.0 452.0, 299.0 460.0, 311.0 472.0 C 335.0 484.0, 353.0 500.0, 365 512.0"/><path d="M125 512.0 C 173.0 484.0, 209.0 448.0, 245 432.0 C 275.0 452.0, 299.0 460.0, 311.0 472.0 C 335.0 484.0, 353.0 500.0, 365 512.0" transform="translate(1.2 -1)" opacity=".5"/><g opacity=".35"><path d="M251 440.0 L237 504.0"/><path d="M265 449.0 L253 504.0"/><path d="M279 458.0 L269 504.0"/><path d="M293 467.0 L285 504.0"/></g></g>
+<g aria-hidden="true" style="fill: none; stroke: #3A4A60; stroke-width: 1.3"><ellipse cx="838" cy="126" rx="63.0" ry="24.5" transform="rotate(-8 838 126)"/><ellipse cx="838" cy="126" rx="97.0" ry="44.5" transform="rotate(-8 838 126)"/><ellipse cx="838" cy="126" rx="131.0" ry="64.5" transform="rotate(-8 838 126)"/></g><g aria-hidden="true" style="fill: none; stroke: #EFE6D2; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M733 146.5 C 775.0 122.0, 806.5 90.5, 838 76.5 C 864.25 94.0, 885.25 101.0, 895.75 111.5 C 916.75 122.0, 932.5 136.0, 943 146.5"/><path d="M733 146.5 C 775.0 122.0, 806.5 90.5, 838 76.5 C 864.25 94.0, 885.25 101.0, 895.75 111.5 C 916.75 122.0, 932.5 136.0, 943 146.5" transform="translate(1.2 -1)" opacity=".5"/><g opacity=".35"><path d="M844 83.5 L830 139.5"/><path d="M858 92.5 L846 139.5"/><path d="M872 101.5 L862 139.5"/><path d="M886 110.5 L878 139.5"/></g></g>
+<g aria-hidden="true" style="fill: none; stroke: #3A4A60; stroke-width: 1.3"><ellipse cx="355" cy="168" rx="48.0" ry="17.5" transform="rotate(-8 355 168)"/><ellipse cx="355" cy="168" rx="82.0" ry="37.5" transform="rotate(-8 355 168)"/><ellipse cx="355" cy="168" rx="116.0" ry="57.5" transform="rotate(-8 355 168)"/></g><g aria-hidden="true" style="fill: none; stroke: #EFE6D2; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"><path d="M275 177.5 C 307.0 160.0, 331.0 137.5, 355 127.5 C 375.0 140.0, 391.0 145.0, 399.0 152.5 C 415.0 160.0, 427.0 170.0, 435 177.5"/><path d="M275 177.5 C 307.0 160.0, 331.0 137.5, 355 127.5 C 375.0 140.0, 391.0 145.0, 399.0 152.5 C 415.0 160.0, 427.0 170.0, 435 177.5" transform="translate(1.2 -1)" opacity=".5"/><g opacity=".35"><path d="M361 132.5 L347 172.5"/><path d="M375 141.5 L363 172.5"/><path d="M389 150.5 L379 172.5"/><path d="M403 159.5 L395 172.5"/></g></g>
+<text x="355" y="208" text-anchor="middle" style="font-family: Caveat, cursive; font-size: 20px; fill: #B7BFC2">Jamy</text>
+<path d="M20 548 C 140 508, 250 440, 372 424 S 520 372, 586 306 S 700 226, 802 208 S 930 166, 994 150" style="fill: none; stroke: #5E9C98; stroke-width: 2.4; stroke-linecap: round" opacity=".8"/>
+<path d="M20 548 C 140 508, 250 440, 372 424 S 520 372, 586 306 S 700 226, 802 208 S 930 166, 994 150" transform="translate(0 4)" style="fill: none; stroke: #5E9C98; stroke-width: 1" opacity=".45"/>
+<text x="168" y="512" transform="rotate(-18 168 512)" style="font-family: Caveat, cursive; font-size: 18px; fill: #5E9C98">potok Łopienka</text>
+<path d="M1000 352 C 920 330, 830 306, 744 294" style="fill: none; stroke: #EFE6D2; stroke-width: 1.2; stroke-dasharray: 2 5; stroke-linecap: round" opacity=".6"/>
+<path class="trail" data-t="nieb" d="M738 292 C 712 276, 690 264, 655 250 C 610 272, 556 304, 470 360" style="fill: none; stroke: #7FA7D1; stroke-width: 2.6; stroke-linecap: round"/><path class="trail" data-t="czer" d="M470 360 C 420 398, 372 410, 336 432 S 270 462, 245 468" style="fill: none; stroke: #E0574F; stroke-width: 2.6; stroke-linecap: round"/><path class="trail" data-t="korb" d="M655 250 C 690 204, 730 176, 758 152 S 808 122, 838 108" style="fill: none; stroke: #EFE6D2; stroke-width: 2.6; stroke-linecap: round"/><path class="trail" data-t="sine" d="M470 360 C 400 322, 334 304, 282 272 S 168 220, 120 190" style="fill: none; stroke: #EFE6D2; stroke-width: 2.6; stroke-linecap: round"/>
+<text x="742" y="176" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; fill: #B7BFC2">przeł. Hyrcza</text>
+<g class="walker" data-t="nieb"><circle r="5.5" style="fill: #7FA7D1; stroke: #1F2A3A; stroke-width: 2.5"><animateMotion dur="14s" begin="-0.0s" repeatCount="indefinite" path="M738 292 C 712 276, 690 264, 655 250 C 610 272, 556 304, 470 360"/></circle></g><g class="walker" data-t="nieb"><circle r="5.5" style="fill: #7FA7D1; stroke: #1F2A3A; stroke-width: 2.5"><animateMotion dur="14s" begin="-7.0s" repeatCount="indefinite" path="M738 292 C 712 276, 690 264, 655 250 C 610 272, 556 304, 470 360"/></circle></g><g class="walker" data-t="czer"><circle r="5.5" style="fill: #E0574F; stroke: #1F2A3A; stroke-width: 2.5"><animateMotion dur="11s" begin="-3.3s" repeatCount="indefinite" path="M470 360 C 420 398, 372 410, 336 432 S 270 462, 245 468"/></circle></g><g class="walker" data-t="korb"><circle r="5.5" style="fill: #EFE6D2; stroke: #1F2A3A; stroke-width: 2.5"><animateMotion dur="12s" begin="-3.6s" repeatCount="indefinite" path="M655 250 C 690 204, 730 176, 758 152 S 808 122, 838 108"/></circle></g><g class="walker" data-t="sine"><circle r="5.5" style="fill: #EFE6D2; stroke: #1F2A3A; stroke-width: 2.5"><animateMotion dur="16s" begin="-4.8s" repeatCount="indefinite" path="M470 360 C 400 322, 334 304, 282 272 S 168 220, 120 190"/></circle></g><g class="walker" data-t="sine"><circle r="5.5" style="fill: #EFE6D2; stroke: #1F2A3A; stroke-width: 2.5"><animateMotion dur="16s" begin="-12.8s" repeatCount="indefinite" path="M470 360 C 400 322, 334 304, 282 272 S 168 220, 120 190"/></circle></g>
+<g transform="translate(500 372)" aria-hidden="true"><circle class="smoke" r="5" style="fill: #B7BFC2"/><circle class="smoke s2" r="5" style="fill: #B7BFC2"/><circle class="smoke s3" r="5" style="fill: #B7BFC2"/></g>
+<g class="fire" transform="translate(500 382)"><path d="M0 14 C -7 7, -4 -2, 1 -10 C 2 -3, 8 1, 6 8 C 5 12, 3 14, 0 14 Z" style="fill: #E8A87C"/></g>
+<g style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.2px; fill: #B7BFC2">
+<text x="40" y="44">N ↑</text>
+<text x="40" y="584">MAPA POGLĄDOWA · NIE W SKALI</text>
+</g>
+</svg>
+<a href="../prototyp/okolica.html" class="node" data-k="sine" aria-label="Okolica" style="left: 12.0%; top: 31.666666666666668%; animation-delay: 0.4s; --c: #1F4D4C; --ic: #FFFFFF">
+<span class="disc"><svg viewBox="0 0 60 60" aria-hidden="true" style="display: block; width: 30px; height: 30px"><g style="fill: none; stroke: #EFE6D2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M6 22 Q14 14 22 22 T38 22 T54 22 M6 34 Q14 26 22 34 T38 34 T54 34 M6 46 Q14 38 22 46 T38 46 T54 46"/></g></svg></span>
+<span class="lbl" style="position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: -0.005em; color: #EFE6D2">Okolica<span class="alt" style="display: block; padding-top: 2px; font-family: Caveat, cursive; font-weight: 600; font-size: 18px; letter-spacing: 0; color: #B7BFC2">Sine Wiry</span></span>
+</a>
+<a href="../prototyp/o-nas.html" class="node" data-k="lop" aria-label="O nas" style="left: 24.5%; top: 78.0%; animation-delay: 0.0s; --c: #C4302A; --ic: #FFFFFF">
+<span class="disc"><svg viewBox="0 0 60 60" aria-hidden="true" style="display: block; width: 30px; height: 30px"><g style="fill: none; stroke: #EFE6D2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M4 52 L22 20 L30 32 L38 22 L56 52 Z M22 20 L26 30 M38 22 L41 30"/></g></svg></span>
+<span class="lbl" style="position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: -0.005em; color: #EFE6D2">O nas<span class="alt" style="display: block; padding-top: 2px; font-family: Caveat, cursive; font-weight: 600; font-size: 18px; letter-spacing: 0; color: #B7BFC2">Łopiennik · 1069 m</span></span>
+</a>
+<a href="../prototyp/baza.html" class="node" data-k="baza" aria-label="Baza" style="left: 47.0%; top: 60.0%; animation-delay: 0.4s; --c: #E8A87C; --ic: #1E1E1C">
+<span class="ring" aria-hidden="true"></span><span class="disc"><svg viewBox="0 0 60 60" aria-hidden="true" style="display: block; width: 30px; height: 30px"><g style="fill: none; stroke: #EFE6D2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M4 52 C8 18 52 18 56 52 Z M24 52 C24 38 36 38 36 52 M12 34 Q30 24 48 34"/></g></svg></span>
+<span class="lbl" style="position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: -0.005em; color: #EFE6D2">Baza<span class="alt" style="display: block; padding-top: 2px; font-family: Caveat, cursive; font-weight: 600; font-size: 18px; letter-spacing: 0; color: #B7BFC2">polana · ok. 600 m</span></span>
+</a>
+<a href="../prototyp/grupy.html" class="node" data-k="cerk" aria-label="Grupy" style="left: 65.5%; top: 41.666666666666664%; animation-delay: 1.6s; --c: #4F8E8A; --ic: #FFFFFF">
+<span class="disc"><svg viewBox="0 0 60 60" aria-hidden="true" style="display: block; width: 30px; height: 30px"><g style="fill: none; stroke: #EFE6D2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M8 56 V28 M20 56 V28 M8 28 L14 20 L20 28 M14 9 V2 M11 4 H17 M20 38 L37 28 L56 38 M52 38 V56 M4 56 H58 M37 19 V14"/><circle cx="14" cy="14" r="5"/><circle cx="37" cy="22" r="3"/></g></svg></span>
+<span class="lbl" style="position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); text-align: right; white-space: nowrap; font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: -0.005em; color: #EFE6D2">Grupy<span class="alt" style="display: block; padding-top: 2px; font-family: Caveat, cursive; font-weight: 600; font-size: 18px; letter-spacing: 0; color: #B7BFC2">cerkiew</span></span>
+</a>
+<a href="../prototyp/dojazd.html" class="node" data-k="park" aria-label="Dojazd" style="left: 73.8%; top: 48.666666666666664%; animation-delay: 1.2s; --c: #3E6D9D; --ic: #FFFFFF">
+<span class="disc"><span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; color: #EFE6D2; line-height: 1">P</span></span>
+<span class="lbl" style="position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: -0.005em; color: #EFE6D2">Dojazd<span class="alt" style="display: block; padding-top: 2px; font-family: Caveat, cursive; font-weight: 600; font-size: 18px; letter-spacing: 0; color: #B7BFC2">parking</span></span>
+</a>
+<a href="../prototyp/przed-wyjazdem.html" class="node" data-k="korb" aria-label="Przed wyjazdem" style="left: 83.8%; top: 18.0%; animation-delay: 2.0s; --c: #D9B46A; --ic: #1E1E1C">
+<span class="disc"><svg viewBox="0 0 60 60" aria-hidden="true" style="display: block; width: 30px; height: 30px"><g style="fill: none; stroke: #EFE6D2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M4 52 L22 20 L30 32 L38 22 L56 52 Z M22 20 L26 30 M38 22 L41 30"/></g></svg></span>
+<span class="lbl" style="position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); text-align: right; white-space: nowrap; font-family: Archivo, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: -0.005em; color: #EFE6D2">Przed wyjazdem<span class="alt" style="display: block; padding-top: 2px; font-family: Caveat, cursive; font-weight: 600; font-size: 18px; letter-spacing: 0; color: #B7BFC2">Korbania · 894 m</span></span>
+</a>
+</div>
+<div class="map-card" style="position: absolute; right: 20px; bottom: 20px; width: 340px; background: #243246; border: 1.5px solid #EFE6D2; border-radius: 6px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 5px 5px 0 #3A4A60">
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #B7BFC2" data-f="label">Mapa strony</p>
+<p style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.15; color: #EFE6D2" data-f="title">Dokąd chcesz pójść?</p>
+<p style="font-family: Literata, Georgia, serif; font-size: 16px; line-height: 1.55; color: #EFE6D2" data-f="text">Każde miejsce w dolinie to jeden dział strony. Najedź na punkt, żeby zobaczyć, co w nim jest, i kliknij, żeby tam pójść.</p>
+<a data-f="link" hidden href="#" style="font-family: Literata, Georgia, serif; font-size: 16px; color: #EFE6D2"></a>
+</div>
+<nav class="map-list" aria-label="Działy strony" style="flex-direction: column; padding-top: 12px">
+<a href="../prototyp/okolica.html" style="display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 0; border-top: 1px solid #3A4A60; text-decoration: none; color: #EFE6D2"><span style="flex: 0 0 40px; height: 40px; border-radius: 50%; border: 1.5px solid #EFE6D2; display: flex; align-items: center; justify-content: center; background: #1F2A3A"><svg viewBox="0 0 60 60" aria-hidden="true" style="display: block; width: 30px; height: 30px"><g style="fill: none; stroke: #EFE6D2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M6 22 Q14 14 22 22 T38 22 T54 22 M6 34 Q14 26 22 34 T38 34 T54 34 M6 46 Q14 38 22 46 T38 46 T54 46"/></g></svg></span><span style="display: flex; flex-direction: column"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; color: #EFE6D2">Okolica</span><span style="font-family: Literata, Georgia, serif; font-size: 15px; color: #B7BFC2">Rezerwat Sine Wiry</span></span></a>
+<a href="../prototyp/o-nas.html" style="display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 0; border-top: 1px solid #3A4A60; text-decoration: none; color: #EFE6D2"><span style="flex: 0 0 40px; height: 40px; border-radius: 50%; border: 1.5px solid #EFE6D2; display: flex; align-items: center; justify-content: center; background: #1F2A3A"><svg viewBox="0 0 60 60" aria-hidden="true" style="display: block; width: 30px; height: 30px"><g style="fill: none; stroke: #EFE6D2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M4 52 L22 20 L30 32 L38 22 L56 52 Z M22 20 L26 30 M38 22 L41 30"/></g></svg></span><span style="display: flex; flex-direction: column"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; color: #EFE6D2">O nas</span><span style="font-family: Literata, Georgia, serif; font-size: 15px; color: #B7BFC2">Łopiennik, najwyżej w dolinie</span></span></a>
+<a href="../prototyp/baza.html" style="display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 0; border-top: 1px solid #3A4A60; text-decoration: none; color: #EFE6D2"><span style="flex: 0 0 40px; height: 40px; border-radius: 50%; border: 1.5px solid #EFE6D2; display: flex; align-items: center; justify-content: center; background: #1F2A3A"><svg viewBox="0 0 60 60" aria-hidden="true" style="display: block; width: 30px; height: 30px"><g style="fill: none; stroke: #EFE6D2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M4 52 C8 18 52 18 56 52 Z M24 52 C24 38 36 38 36 52 M12 34 Q30 24 48 34"/></g></svg></span><span style="display: flex; flex-direction: column"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; color: #EFE6D2">Baza</span><span style="font-family: Literata, Georgia, serif; font-size: 15px; color: #B7BFC2">Polana z bazą</span></span></a>
+<a href="../prototyp/grupy.html" style="display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 0; border-top: 1px solid #3A4A60; text-decoration: none; color: #EFE6D2"><span style="flex: 0 0 40px; height: 40px; border-radius: 50%; border: 1.5px solid #EFE6D2; display: flex; align-items: center; justify-content: center; background: #1F2A3A"><svg viewBox="0 0 60 60" aria-hidden="true" style="display: block; width: 30px; height: 30px"><g style="fill: none; stroke: #EFE6D2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M8 56 V28 M20 56 V28 M8 28 L14 20 L20 28 M14 9 V2 M11 4 H17 M20 38 L37 28 L56 38 M52 38 V56 M4 56 H58 M37 19 V14"/><circle cx="14" cy="14" r="5"/><circle cx="37" cy="22" r="3"/></g></svg></span><span style="display: flex; flex-direction: column"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; color: #EFE6D2">Grupy i obozy</span><span style="font-family: Literata, Georgia, serif; font-size: 15px; color: #B7BFC2">Cerkiew, dawne miejsce odpustów</span></span></a>
+<a href="../prototyp/dojazd.html" style="display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 0; border-top: 1px solid #3A4A60; text-decoration: none; color: #EFE6D2"><span style="flex: 0 0 40px; height: 40px; border-radius: 50%; border: 1.5px solid #EFE6D2; display: flex; align-items: center; justify-content: center; background: #1F2A3A"><span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; color: #EFE6D2; line-height: 1">P</span></span><span style="display: flex; flex-direction: column"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; color: #EFE6D2">Dojazd</span><span style="font-family: Literata, Georgia, serif; font-size: 15px; color: #B7BFC2">Parking przy cerkwi</span></span></a>
+<a href="../prototyp/przed-wyjazdem.html" style="display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 8px 0; border-top: 1px solid #3A4A60; text-decoration: none; color: #EFE6D2"><span style="flex: 0 0 40px; height: 40px; border-radius: 50%; border: 1.5px solid #EFE6D2; display: flex; align-items: center; justify-content: center; background: #1F2A3A"><svg viewBox="0 0 60 60" aria-hidden="true" style="display: block; width: 30px; height: 30px"><g style="fill: none; stroke: #EFE6D2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M4 52 L22 20 L30 32 L38 22 L56 52 Z M22 20 L26 30 M38 22 L41 30"/></g></svg></span><span style="display: flex; flex-direction: column"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; color: #EFE6D2">Przed wyjazdem</span><span style="font-family: Literata, Georgia, serif; font-size: 15px; color: #B7BFC2">Korbania, wieża widokowa</span></span></a>
+</nav>
+</div></div>
+</div>
+</section>
+<main style="padding: 0 24px 64px">
+<section style="max-width: 680px; margin: 0 auto; padding: 64px 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: center; padding-bottom: 8px"><svg viewBox="0 0 400 400" aria-hidden="true" style="--ink: #EFE6D2;--acc: #5E9C98;--acc2: #E8A87C; display: block; width: 260px; height: auto">
+<circle cx="150" cy="160" r="11" style="fill: var(--acc)"></circle>
+<circle cx="266" cy="181" r="6" style="fill: var(--acc)"></circle>
+<circle cx="318" cy="104" r="15" style="fill: var(--acc2)"></circle>
+<g id="n18-nb1" style="fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round">
+<path d="M118 316 C116 280 117 240 120 204 C128 194 138 186 146 178 C156 188 166 196 178 206"></path>
+<path d="M176 212 C175 240 175 268 177 294"></path>
+<path d="M146 172 C130 166 132 146 146 138 C160 148 158 164 140 170"></path>
+<path d="M178 238 C208 218 236 204 262 191 C292 205 322 223 356 243"></path>
+<path d="M350 248 C349 268 350 286 352 302"></path>
+<path d="M262 190 C258 182 253 176 262 167 C271 176 268 184 260 188"></path>
+<path d="M232 298 C232 284 244 284 244 298"></path>
+</g>
+<use href="#n18-nb1" x=".5" y="-.42"></use>
+<use href="#n18-nb1" x="1" y="-.84"></use>
+<use href="#n18-nb1" x="1.5" y="-1.26"></use>
+<use href="#n18-nb1" x="2" y="-1.68"></use>
+<use href="#n18-nb1" x="2.5" y="-2.1"></use>
+<use href="#n18-nb1" x="3" y="-2.52"></use>
+<use href="#n18-nb1" x="3.5" y="-2.94"></use>
+<g style="fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round">
+<path d="M148 136 C148 124 149 114 148 102 M141 110 C146 109 151 109 156 110"></path>
+<path d="M264 165 C264 158 264 152 264 146"></path>
+<path d="M64 318 C120 315 200 320 262 317"></path>
+</g>
+
+</svg></div>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #E8A87C; text-align: center">01 · Dolina</p>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 38px; line-height: 1.15; letter-spacing: -0.01em; text-align: center; color: #EFE6D2; padding-bottom: 8px">Wieś, której już nie ma</h2>
+<p style="font-family: Literata, Georgia, serif; font-size: 20px; line-height: 1.8; color: #EFE6D2">Łopienka była wsią nad potokiem o tej samej nazwie. Wzdłuż wody stały bojkowskie chaty, a przy cerkwi karczma, szkoła i dwa dwory. Trzy razy w roku na odpusty do cudownej ikony Matki Bożej Łopieńskiej schodzili się pielgrzymi z odległych stron.</p>
+<p style="font-family: Literata, Georgia, serif; font-size: 20px; line-height: 1.8; color: #EFE6D2">W 1947 roku mieszkańców wysiedlono i wieś przestała istnieć. Została murowana cerkiew świętej Paraskewy, kamienne podmurówki chat, które łatwo przeoczyć w wysokiej trawie, i nazwa doliny. Kto idzie od parkingu do bazy, idzie dnem dawnej wsi.</p>
+<figure style="margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px"><img src="../img/zachod-solina.jpg" alt="Wschód słońca nad Soliną widziany z góry" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.35)"><figcaption style="font-family: Literata, Georgia, serif; font-style: italic; font-size: 16px; text-align: center; color: #B7BFC2">Świt nad Soliną</figcaption></figure>
+<a href="#" style="align-self: center; font-family: Literata, Georgia, serif; font-style: italic; font-size: 18px; color: #E8A87C">Więcej o historii Łopienki</a>
+</section>
+<div aria-hidden="true" style="display: flex; justify-content: center; gap: 14px; color: #3A4A60; font-size: 14px">· · ·</div><section style="max-width: 680px; margin: 0 auto; padding: 64px 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: center; padding-bottom: 8px"><svg viewBox="0 0 400 400" aria-hidden="true" style="--ink: #EFE6D2;--acc: #5E9C98;--acc2: #E8A87C; display: block; width: 240px; height: auto">
+<path d="M176 298 C176 274 184 260 198 258 C213 260 221 278 222 298 Z" transform="translate(5 2)" style="fill: var(--acc)"></path>
+<circle cx="104" cy="146" r="13" style="fill: var(--acc2)"></circle>
+<g id="n17-nb5" style="fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round">
+<path d="M70 296 C96 292 118 298 132 290 C160 236 180 178 204 128 C210 116 222 118 214 130 C208 138 196 132 206 122 C250 128 300 136 334 146 C346 196 358 246 372 294"></path>
+<path d="M207 134 C224 180 240 228 252 270"></path>
+<path d="M246 142 C258 170 267 194 275 220"></path>
+<path d="M288 148 C297 170 304 188 309 204"></path>
+<path d="M322 144 C321 128 322 116 324 106 C330 104 336 105 340 108"></path>
+</g>
+<use href="#n17-nb5" x=".5" y="-.42"></use>
+<use href="#n17-nb5" x="1" y="-.84"></use>
+<use href="#n17-nb5" x="1.5" y="-1.26"></use>
+<use href="#n17-nb5" x="2" y="-1.68"></use>
+<use href="#n17-nb5" x="2.5" y="-2.1"></use>
+<use href="#n17-nb5" x="3" y="-2.52"></use>
+<use href="#n17-nb5" x="3.5" y="-2.94"></use>
+<g style="fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round">
+<path d="M334 96 C320 84 348 76 336 62 C328 52 344 44 340 30"></path>
+<path d="M148 299 C200 296 262 301 304 298"></path>
+</g>
+
+</svg></div>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #E8A87C; text-align: center">02 · Baza</p>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 38px; line-height: 1.15; letter-spacing: -0.01em; text-align: center; color: #EFE6D2; padding-bottom: 8px">Jak się u nas mieszka</h2>
+<p style="font-family: Literata, Georgia, serif; font-size: 20px; line-height: 1.8; color: #EFE6D2">Baza stoi na polanie na wysokości około sześciuset metrów, między Łopiennikiem, Jamami a Korbanią. Jej sercem jest obszerna wiata z kuchnią i murowanym piecem. Garnki i naczynia są wspólne, a posiłków nie sprzedajemy, więc każdy gotuje z tego, co przyniósł.</p>
+<p style="font-family: Literata, Georgia, serif; font-size: 20px; line-height: 1.8; color: #EFE6D2">Śpi się w harcerkach z drewnianymi pryczami, kocami i piankowymi materacami albo we własnym namiocie na polu obok. Prądu nie ma, ciepłej wody też nie. Wieczorem światło daje ognisko, a niebo, nieprzyćmione żadną latarnią, robi resztę. Noc kosztuje 20 zł w namiocie bazowym i 15 zł we własnym, płatne gotówką na miejscu.</p>
+<figure style="margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px"><img src="../img/ognisko.jpg" alt="Ognisko nocą, wokół ludzie i gitara" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.35)"><figcaption style="font-family: Literata, Georgia, serif; font-style: italic; font-size: 16px; text-align: center; color: #B7BFC2">Wieczór przy ognisku</figcaption></figure>
+<a href="#" style="align-self: center; font-family: Literata, Georgia, serif; font-style: italic; font-size: 18px; color: #E8A87C">O noclegu, cenach i zniżkach</a>
+</section>
+<div aria-hidden="true" style="display: flex; justify-content: center; gap: 14px; color: #3A4A60; font-size: 14px">· · ·</div><section style="max-width: 680px; margin: 0 auto; padding: 64px 0; display: flex; flex-direction: column; gap: 20px">
+
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #E8A87C; text-align: center">03 · Okolica</p>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 38px; line-height: 1.15; letter-spacing: -0.01em; text-align: center; color: #EFE6D2; padding-bottom: 8px">W góry wychodzi się prosto z bazy</h2>
+<p style="font-family: Literata, Georgia, serif; font-size: 20px; line-height: 1.8; color: #EFE6D2">Na Łopiennik prowadzi ścieżka przez starą karpacką puszczę. W sezonie rosną przy niej borowiki i kurki, a na szczycie czekają rozległe jagodziska. Na Korbanię idzie się przez dolinę, obok cerkwi i kapliczki na przełęczy Hyrcza, do wieży, z której widać Jezioro Solińskie i Bieszczady Wysokie. Najlepiej wyjść jeszcze po ciemku, żeby zdążyć na wschód słońca.</p>
+<p style="font-family: Literata, Georgia, serif; font-size: 20px; line-height: 1.8; color: #EFE6D2">Kto ma przed sobą cały dzień, może zrobić pętlę przez rezerwat Sine Wiry, gdzie Wetlinka przeciska się przez skalne progi, i wrócić lesistym grzbietem Falowej.</p>
+<figure style="margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px"><img src="../img/puszcza.jpg" alt="Ścieżka przez bukową puszczę" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.35)"><figcaption style="font-family: Literata, Georgia, serif; font-style: italic; font-size: 16px; text-align: center; color: #B7BFC2">Ścieżka przez puszczę</figcaption></figure>
+<a href="#" style="align-self: center; font-family: Literata, Georgia, serif; font-style: italic; font-size: 18px; color: #E8A87C">Szlaki z bazy, opisane dokładniej</a>
+</section>
+<div aria-hidden="true" style="display: flex; justify-content: center; gap: 14px; color: #3A4A60; font-size: 14px">· · ·</div><section style="max-width: 680px; margin: 0 auto; padding: 64px 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: center; padding-bottom: 8px"><svg viewBox="0 0 400 400" aria-hidden="true" style="--ink: #EFE6D2;--acc: #B4513B;--acc2: #5E9C98; display: block; width: 220px; height: auto">
+<ellipse cx="210" cy="170" rx="58" ry="8" transform="rotate(-2 210 170)" style="fill: var(--acc)"></ellipse>
+<path d="M200 152 C210 142 226 142 236 148 C226 158 210 158 200 152 Z" style="fill: var(--acc2)"></path>
+<g id="n19-nb3" style="fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round">
+<path d="M136 160 C160 150 262 149 282 163 C290 178 166 186 128 176"></path>
+<path d="M124 184 C120 230 122 280 132 316 C150 332 228 334 256 325"></path>
+<path d="M282 172 C283 210 282 250 278 288"></path>
+<path d="M284 204 C324 196 344 220 336 250 C330 272 306 280 287 272"></path>
+<path d="M222 138 C214 122 236 112 227 94"></path>
+</g>
+<use href="#n19-nb3" x=".5" y="-.42"></use>
+<use href="#n19-nb3" x="1" y="-.84"></use>
+<use href="#n19-nb3" x="1.5" y="-1.26"></use>
+<use href="#n19-nb3" x="2" y="-1.68"></use>
+<use href="#n19-nb3" x="2.5" y="-2.1"></use>
+<use href="#n19-nb3" x="3" y="-2.52"></use>
+<use href="#n19-nb3" x="3.5" y="-2.94"></use>
+<g style="fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round">
+<path d="M186 140 C170 114 206 100 190 72 C182 58 198 46 194 32"></path>
+<path d="M90 334 C160 330 260 336 320 332"></path>
+</g>
+<g style="fill: var(--ink)"><circle cx="156" cy="232" r="2"></circle><circle cx="232" cy="270" r="1.6"></circle><circle cx="186" cy="298" r="1.8"></circle></g>
+
+</svg></div>
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #E8A87C; text-align: center">04 · Droga</p>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 38px; line-height: 1.15; letter-spacing: -0.01em; text-align: center; color: #EFE6D2; padding-bottom: 8px">Ostatni kilometr idzie się pieszo</h2>
+<p style="font-family: Literata, Georgia, serif; font-size: 20px; line-height: 1.8; color: #EFE6D2">Samochód zostawia się na bezpłatnym parkingu przy cerkwi, bo dalej nie wolno wjeżdżać niczym poza rowerem. Do bazy prowadzi niebieska ścieżka: nieco ponad kilometr, około dwudziestu pięciu minut spaceru. Kto przychodzi szlakiem, schodzi z Łopiennika czerwonym, w niecałą godzinę.</p>
+<p style="font-family: Literata, Georgia, serif; font-size: 20px; line-height: 1.8; color: #EFE6D2">Na bazie telefon milknie, więc wszystko, co trzeba wiedzieć, warto przeczytać i zapisać wcześniej. Zebraliśmy to na jednej stronie.</p>
+<figure style="margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px"><img src="../img/drogowskaz.jpg" alt="Żółta tabliczka: Studencka Baza Namiotowa Łopienka" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.35)"><figcaption style="font-family: Literata, Georgia, serif; font-style: italic; font-size: 16px; text-align: center; color: #B7BFC2">Już blisko</figcaption></figure>
+<a href="#" style="align-self: center; font-family: Literata, Georgia, serif; font-style: italic; font-size: 18px; color: #E8A87C">Przeczytaj przed wyjazdem</a>
+</section>
+<div aria-hidden="true" style="display: flex; justify-content: center; gap: 14px; color: #3A4A60; font-size: 14px">· · ·</div><section style="max-width: 680px; margin: 0 auto; padding: 64px 0; display: flex; flex-direction: column; gap: 20px">
+
+<p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #E8A87C; text-align: center">05 · My</p>
+<h2 style="font-family: Archivo, sans-serif; font-weight: 600; font-size: 38px; line-height: 1.15; letter-spacing: -0.01em; text-align: center; color: #EFE6D2; padding-bottom: 8px">Kto prowadzi bazę</h2>
+<p style="font-family: Literata, Georgia, serif; font-size: 20px; line-height: 1.8; color: #EFE6D2">Bazę prowadzą wolontariusze z Klubu PTTK „SBN Łopienka”. Zmieniamy się w obsadzie przez całe lato, a każdy z nas zaczynał tak samo: od dwóch tygodni na bazie pod okiem kogoś, kto był tu wcześniej.</p>
+<p style="font-family: Literata, Georgia, serif; font-size: 20px; line-height: 1.8; color: #EFE6D2">Przyjmujemy też grupy i obozy, prosimy tylko, żeby wcześniej do nas napisały. A jeśli po kilku nocach w dolinie poczujesz, że chcesz tu wrócić po drugiej stronie wiaty, napisz do nas.</p>
+<figure style="margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px"><img src="../img/przy-stole.jpg" alt="Goście bazy przy wspólnym stole przed wiatą" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.35)"><figcaption style="font-family: Literata, Georgia, serif; font-style: italic; font-size: 16px; text-align: center; color: #B7BFC2">Przy wspólnym stole</figcaption></figure>
+<a href="#" style="align-self: center; font-family: Literata, Georgia, serif; font-style: italic; font-size: 18px; color: #E8A87C">Jak dołączyć do obsady</a>
+</section>
+<div aria-hidden="true" style="display: flex; justify-content: center; gap: 14px; color: #3A4A60; font-size: 14px">· · ·</div>
+</main>
+<footer style="background: #243246">
+<div style="max-width: 1160px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: Literata, Georgia, serif; font-size: 17px; color: #B7BFC2">
+<p>Klub PTTK „SBN Łopienka” · <a href="mailto:sbn.lopienka@gmail.com" style="color: #E8A87C">sbn.lopienka@gmail.com</a></p>
+<p>W dolinie nie odbieramy telefonu. Piszcie.</p>
+</div>
+<div style="max-width: 1160px; margin: 0 auto; padding: 0 24px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px"><div style="flex: 1 1 100%; border-top: 1px solid #3A4A60"></div><span style="flex: 0 0 64px; width: 64px; height: 64px; background: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center"><img src="../img/pttk.png" alt="Logo PTTK" style="width: 56px; height: 56px; display: block"></span><p style="flex: 1 1 320px; font-family: Literata, Georgia, serif; font-size: 16px; line-height: 1.6; color: #B7BFC2">Baza jest częścią Polskiego Towarzystwa Turystyczno-Krajoznawczego. Prowadzi ją Klub PTTK „SBN Łopienka”, działający przy Oddziale Międzyuczelnianym PTTK w Warszawie.</p></div>
+</footer>
+</div>
+<script src="../assets/mapa.js"></script>
+<a href="../index.html" target="_top" class="proto-back" style="position: fixed; left: 16px; bottom: 16px; z-index: 50; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #1d2420; color: #ffffff; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.25)">← Start prototypu</a>
+</body>
+</html>
