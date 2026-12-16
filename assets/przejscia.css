@@ -1,0 +1,26 @@
+/* Płynne przejścia między stronami prototypu (View Transitions API, między dokumentami).
+   Przeglądarki bez obsługi po prostu przechodzą do nowej strony bez animacji. */
+@view-transition { navigation: auto; }
+
+/* Pasek z terminem sezonu i nagłówek stoją w miejscu, zmienia się tylko treść. */
+.season { view-transition-name: season; }
+header { view-transition-name: site-header; }
+.proto-back { view-transition-name: proto-back; }
+
+/* Zwykłe przejście: stara treść znika do góry, nowa wjeżdża od dołu. */
+::view-transition-old(root) { animation: vt-out .2s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .42s cubic-bezier(.22, 1, .36, 1) .06s both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* Klik w punkt na mapie: nowa strona otwiera się kołem z miejsca kliknięcia. */
+html[data-vt="kolo"]::view-transition-old(root) { animation: none; }
+html[data-vt="kolo"]::view-transition-new(root) { animation: vt-kolo .65s cubic-bezier(.65, 0, .35, 1) both; }
+@keyframes vt-kolo {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
