@@ -16,7 +16,7 @@ h1,h2,h3,p,ul,ol{margin:0}
 @media (max-width:760px){.nav{flex-wrap:nowrap !important;overflow-x:auto;width:100%;padding-bottom:6px;white-space:nowrap}.aside{max-width:none !important}.aside svg{max-width:220px}}
 
 </style>
-<style>@media print{.proto-back{display:none !important}}</style>
+<style>@media print{.proto-back,.print-btn,header nav{display:none !important}}</style>
 </head>
 <body>
 <div style="background: #F4F1EA; color: #2A2A28">
@@ -66,7 +66,7 @@ h1,h2,h3,p,ul,ol{margin:0}
 <p style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5C5A55"><a href="index.html" style="color: #24392D; text-decoration: underline; text-underline-offset: 3px">Łopienka</a> / Przed wyjazdem</p>
 <h1 style="font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(36px, 6vw, 56px); line-height: 1.05; color: #24392D; letter-spacing: -0.015em">Przed wyjazdem</h1>
 <p style="font-family: Literata, Georgia, serif; font-size: clamp(19px, 2.4vw, 22px); line-height: 1.6; color: #2A2A28">Na bazie nie ma zasięgu, więc tego, czego nie przeczytasz wcześniej, na miejscu już nie sprawdzisz. Zebraliśmy tu to, co warto wiedzieć, w kolejności, w jakiej zwykle się o tym myśli.</p>
-<button type="button" style="align-self: flex-start; min-height: 48px; padding: 0 22px; background: transparent; border: 1.5px solid #24392D; color: #24392D; font-family: Archivo, sans-serif; font-weight: 600; font-size: 16px; border-radius: 4px; cursor: pointer">Wydrukuj albo zapisz jako PDF</button>
+<button type="button" class="print-btn" onclick="window.print()" style="align-self: flex-start; min-height: 48px; padding: 0 22px; background: transparent; border: 1.5px solid #24392D; color: #24392D; font-family: Archivo, sans-serif; font-weight: 600; font-size: 16px; border-radius: 4px; cursor: pointer">Wydrukuj albo zapisz jako PDF</button>
 </section>
 
 <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: clamp(36px, 6vw, 56px) 0; border-top: 1px solid #D8C6A5">
