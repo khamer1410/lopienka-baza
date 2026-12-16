@@ -13,7 +13,7 @@
     if (!node || reduced.matches || e.defaultPrevented || e.button !== 0 ||
         e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var disc = node.querySelector('.disc');
-    if (!disc) return;
+    if (!disc || !node.getAttribute('href')) return;
     e.preventDefault();
     splash(node, disc);
   });
